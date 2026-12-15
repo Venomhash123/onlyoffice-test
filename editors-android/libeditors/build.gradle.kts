@@ -43,7 +43,7 @@ android {
             }
             ndk {
                 // The core libraries are only built for 64-bit ABIs
-                abiFilters.addAll(listOf("arm64-v8a", "x86_64"))
+                abiFilters.addAll(listOf("arm64-v8a"))
             }
         }
     }

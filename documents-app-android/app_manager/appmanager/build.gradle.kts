@@ -117,8 +117,9 @@ android {
         abi {
             isEnable = !isBuildingBundle
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64") //comment to armv7
-            isUniversalApk = true
+            // Only 64-bit ARM (Redmi Note 4 etc.): the engine libraries are huge, other ABIs triple the size
+            include("arm64-v8a")
+            isUniversalApk = false
         }
     }
 
@@ -160,11 +161,7 @@ android {
             // coverage check
             enableUnitTestCoverage = true
             ndk {
-                if (System.getProperty("os.arch") == "aarch64") {
-                    abiFilters.add("arm64-v8a")
-                } else {
-                    abiFilters.addAll(arrayOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
-                }
+                abiFilters.add("arm64-v8a")
             }
         }
 
@@ -230,6 +227,8 @@ android {
         }
         packaging {
             jniLibs {
+                // Compress the native libraries inside the APK (much smaller APK; Android 7 cannot map them uncompressed anyway)
+                useLegacyPackaging = true
                 pickFirsts.add("lib/armeabi-v7a/libc++_shared.so")
                 pickFirsts.add("lib/x86/libc++_shared.so")
                 pickFirsts.add("lib/arm64-v8a/libc++_shared.so")
