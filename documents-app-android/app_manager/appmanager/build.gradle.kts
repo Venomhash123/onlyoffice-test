@@ -160,9 +160,7 @@ android {
             // JaCoCo report of the unit tests (createDebugUnitTestCoverageReport) for the CI's
             // coverage check
             enableUnitTestCoverage = true
-            ndk {
-                abiFilters.add("arm64-v8a")
-            }
+            // ABI selection is done by splits.abi above (abiFilters cannot be combined with it)
         }
 
         applicationVariants.all {
