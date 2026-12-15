@@ -17,3 +17,19 @@ while read -r name sha; do
     git -C "$name" checkout -q FETCH_HEAD
     echo "fetched $name @ $sha"
 done < upstream.txt
+
+# Libraries that were git submodules inside the vendored repos: path, url, commit
+while read -r path url sha; do
+    [ -z "${path:-}" ] && continue
+    if [ -d "$path/.git" ] && [ "$(git -C "$path" rev-parse HEAD)" = "$sha" ]; then
+        echo "$path already at $sha"
+        continue
+    fi
+    rm -rf "$path"
+    mkdir -p "$path"
+    git -C "$path" init -q
+    git -C "$path" remote add origin "$url"
+    git -C "$path" fetch -q --depth 1 origin "$sha"
+    git -C "$path" checkout -q FETCH_HEAD
+    echo "fetched $path @ $sha"
+done < upstream-extra.txt
