@@ -50,6 +50,13 @@ jobs:
           echo "CORE_ANDROID_ARM64=./core-prebuilt/arm64-v8a" >> "$GITHUB_ENV"
           echo "CORE_ANDROID_X64=./core-prebuilt/x86_64" >> "$GITHUB_ENV"
 
+      - name: Patch engine wrapper for arm64 only
+        run: |
+          # libx2t (inside core) also builds x86_64 by default; we ship arm64-v8a only
+          f=core/X2tConverter/build/Android/libx2t/build.gradle.kts
+          sed -i 's/arrayOf("arm64-v8a", "x86_64")/arrayOf("arm64-v8a")/g' "$f"
+          grep -n 'abiFilters' "$f"
+
       - name: Build APK
         working-directory: build
         run: |
