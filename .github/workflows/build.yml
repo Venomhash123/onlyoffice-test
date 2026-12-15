@@ -31,15 +31,24 @@ jobs:
 
       - name: Prebuilt engine libraries
         if: ${{ inputs.core_source == 'prebuilt' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          export $(build/scripts/fetch-core.sh arm64-v8a x86_64) || true
-          env | grep '^CORE_ANDROID' || true
-          if [ -z "${CORE_ANDROID_ARM64:-}" ] || [ -z "${CORE_ANDROID_X64:-}" ]; then
-            echo "::error::No prebuilt engine libraries available for this core version. Run again with core_source = source."
-            exit 1
+          mkdir -p build/core-prebuilt/x86_64 build/core-prebuilt/arm64-v8a
+          # 1. our own copy (made by the "Vendor upstream" workflow)
+          if gh release download core-prebuilt -R "$GITHUB_REPOSITORY" -p 'core-arm64.tar.gz' -D build/core-prebuilt; then
+            tar -xzf build/core-prebuilt/core-arm64.tar.gz -C build/core-prebuilt/arm64-v8a
+            echo "Using the engine libraries stored in this repository's release core-prebuilt"
+          else
+            # 2. Euro-Office's build cache (needs core with git history, i.e. not vendored)
+            export $(build/scripts/fetch-core.sh arm64-v8a) || true
+            if [ -z "${CORE_ANDROID_ARM64:-}" ]; then
+              echo "::error::No prebuilt engine libraries. Run the 'Vendor upstream' workflow first, or run this with core_source = source."
+              exit 1
+            fi
           fi
-          echo "CORE_ANDROID_ARM64=${CORE_ANDROID_ARM64}" >> "$GITHUB_ENV"
-          echo "CORE_ANDROID_X64=${CORE_ANDROID_X64}" >> "$GITHUB_ENV"
+          echo "CORE_ANDROID_ARM64=./core-prebuilt/arm64-v8a" >> "$GITHUB_ENV"
+          echo "CORE_ANDROID_X64=./core-prebuilt/x86_64" >> "$GITHUB_ENV"
 
       - name: Build APK
         working-directory: build

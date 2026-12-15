@@ -5,6 +5,10 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 while read -r name sha; do
     [ -z "${name:-}" ] && continue
+    if [ -f "$name/.vendored" ]; then
+        echo "$name is stored in this repository"
+        continue
+    fi
     if [ -d "$name/.git" ] && [ "$(git -C "$name" rev-parse HEAD)" = "$sha" ]; then
         echo "$name already at $sha"
         continue
@@ -21,6 +25,10 @@ done < upstream.txt
 # Libraries that were git submodules inside the vendored repos: path, url, commit
 while read -r path url sha; do
     [ -z "${path:-}" ] && continue
+    if [ -f "$path/.vendored" ]; then
+        echo "$path is stored in this repository"
+        continue
+    fi
     if [ -d "$path/.git" ] && [ "$(git -C "$path" rev-parse HEAD)" = "$sha" ]; then
         echo "$path already at $sha"
         continue
