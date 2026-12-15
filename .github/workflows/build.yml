@@ -45,8 +45,24 @@ jobs:
         working-directory: build
         run: |
           export DICTIONARIES_COMMIT=$(awk '$1=="dictionaries"{print $2}' ../upstream.txt)
-          docker buildx bake --allow=fs.read=.. apk 2>&1 | tail -n 200
-          ls -la out
+          set +e
+          docker buildx bake --progress=plain --allow=fs.read=.. apk > ../build.log 2>&1
+          code=$?
+          set -e
+          echo "bake exit code: $code"
+          echo "===== the important lines (errors) ====="
+          grep -nE "^e: |error:|FAILED|What went wrong|Execution failed|Could not |cannot find|undefined reference|ld: |fatal|Unresolved|lint|BUILD (FAILED|SUCCESSFUL)" ../build.log | head -80 || true
+          echo "===== last 60 lines ====="
+          tail -n 60 ../build.log
+          ls -la out || true
+          exit $code
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
 
       - uses: actions/upload-artifact@v4
         with:
