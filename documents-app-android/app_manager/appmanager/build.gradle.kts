@@ -124,6 +124,12 @@ android {
     }
 
     signingConfigs {
+        // With minSdk 24 Android Gradle Plugin turns v1 (JAR) signing off by default, and Android 7
+        // phones then hang on "installing". Sign debug builds with both v1 and v2.
+        getByName("debug") {
+            enableV1Signing = true
+            enableV2Signing = true
+        }
         create("eurooffice") {
             // The release key: from the environment (CI: EO_KEYSTORE_FILE, EO_KEYSTORE_PASSWORD,
             // EO_KEY_ALIAS, EO_KEY_PASSWORD), else from eurooffice-keystore.properties
