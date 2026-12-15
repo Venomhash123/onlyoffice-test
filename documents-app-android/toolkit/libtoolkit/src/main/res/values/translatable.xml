@@ -1,0 +1,56 @@
+<resources>
+
+    <string name="app_title" translatable="false">Euro-Office</string>
+    <string name="dialogs_edit_forbidden_symbols">Do not use these symbols\u0020</string>
+    <string name="dialogs_edit_forbidden_name">Invalid name</string>
+
+    <!-- File/Folder info -->
+    <string name="sizes_bytes">Bytes</string>
+    <string name="sizes_kilobytes">Kb</string>
+    <string name="sizes_megabytes">Mb</string>
+    <string name="sizes_gigabytes">Gb</string>
+    <string name="sizes_terabytes">Tb</string>
+
+    <!--  Feedback  -->
+    <string name="chooser_email_client">Choose email client…</string>
+    <string name="about_email_subject">Euro-Office Documents for Android feedback</string>
+    <string name="about_feedback">Feedback and support</string>
+    <string name="text_hint_required">Required</string>
+
+    <string name="help_and_feedback_title">Help &amp; Feedback</string>
+    <string name="help_and_feedback_suggest_a_feature">Suggest a Feature</string>
+    <string name="help_and_feedback_contact_support">Contact support</string>
+    <string name="help_and_feedback_help_center">Help Center</string>
+
+    <string name="export_send_copy">Send a copy</string>
+
+    <string name="common_accept">Accept</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_next">Next</string>
+    <string name="common_previous">Previous</string>
+    <string name="common_done">Done</string>
+    <string name="common_ok">OK</string>
+
+    <plurals name="days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+
+    <plurals name="hours">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+
+    <plurals name="months">
+        <item quantity="one">month</item>
+        <item quantity="other">months</item>
+    </plurals>
+
+    <plurals name="years">
+        <item quantity="one">year</item>
+        <item quantity="other">years</item>
+    </plurals>
+
+    <string name="settings_fonts_title">Fonts</string>
+    <string name="settings_view">View</string>
+</resources>

@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name_base" translatable="false">base</string>
+    <string name="toolbar_menu_search_hint" translatable="false">Search...</string>
+    <string name="app_url_help" translatable="false">https://github.com/Euro-Office</string>
+    <string name="app_support_email" translatable="false"></string>
+
+    <string name="access_members_me_and_title">Me and %s</string>
+    <string name="access_members_me_users_groups_title">Me, %1$s and %2$s</string>
+    <string name="access_members_me_subtitle">(Me)</string>
+
+    <plurals name="access_members_users_title">
+        <item quantity="one">%d user</item>
+        <item quantity="other">%d users</item>
+    </plurals>
+
+    <plurals name="access_members_groups_title">
+        <item quantity="one">%d group</item>
+        <item quantity="other">%d groups</item>
+    </plurals>
+
+    <!-- Crash reports (CrashLog) -->
+    <string name="crash_log_title">The app stopped unexpectedly</string>
+    <string name="crash_log_message">A report of what happened was saved on this device. Do you want to send it to help fix the problem? You can choose the app to send it with and see what it contains.</string>
+    <string name="crash_log_send">Send report</string>
+    <string name="crash_log_discard">Delete</string>
+    <string name="crash_log_later">Later</string>
+    <string name="crash_log_subject">Crash report</string>
+
+</resources>

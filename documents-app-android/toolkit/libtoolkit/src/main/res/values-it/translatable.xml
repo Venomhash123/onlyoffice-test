@@ -1,0 +1,60 @@
+<resources>
+    <string name="dialogs_edit_forbidden_symbols">Non usare questi simboli\u0020</string>
+    <string name="chooser_email_client">Seleziona il client di posta elettronica…</string>
+    <string name="about_email_subject">Euro-Office Documents Android Feedback</string>
+    <string name="about_feedback">Feedback e supporto</string>
+    <string name="text_hint_required">Richiesta</string>
+    <string name="export_send_copy">Invia una copia</string>
+    <string name="dialogs_edit_forbidden_name">Nome non valido</string>
+    <string name="sizes_bytes">byte</string>
+    <string name="sizes_kilobytes">KB</string>
+    <string name="sizes_megabytes">MB</string>
+    <string name="sizes_gigabytes">GB</string>
+    <string name="sizes_terabytes">TB</string>
+    <string name="common_accept">Accetta</string>
+    <string name="common_cancel">Annulla</string>
+    <string name="common_done">Fine</string>
+    <string name="common_next">Avanti</string>
+    <string name="common_ok">OK</string>
+    <string name="common_previous">Indietro</string>
+    <plurals name="days">
+        <item quantity="one">giorno</item>
+        <item quantity="other">giorni</item>
+    </plurals>
+
+    <plurals name="hours">
+        <item quantity="one">ora</item>
+        <item quantity="other">ore</item>
+    </plurals>
+    <string name="settings_fonts_title">Tipi di carattere</string>
+    <string name="settings_view">Visualizzazione</string>
+    <plurals name="months">
+        <item quantity="one">mese</item>
+        <item quantity="other">mesi</item>
+    </plurals>
+    <plurals name="years">
+        <item quantity="one">anno</item>
+        <item quantity="other">anni</item>
+    </plurals>
+
+    <!-- Newly added translations (v9.0.0 - 2025-06-09) -->
+    <string name="help_and_feedback_contact_support">Contact support</string>
+    <string name="help_and_feedback_help_center">Help Center</string>
+    <string name="help_and_feedback_suggest_a_feature">Suggest a Feature</string>
+    <string name="help_and_feedback_title">Help &amp; Feedback</string>
+
+    <string name="access_members_me_and_title">Me and %s</string>
+    <string name="access_members_me_subtitle">(Me)</string>
+    <string name="access_members_me_users_groups_title">Me, %1$s and %2$s</string>
+
+    <plurals name="access_members_users_title">
+        <item quantity="one">%d utente</item>
+        <item quantity="other">%d utenti</item>
+    </plurals>
+
+    <plurals name="access_members_groups_title">
+        <item quantity="one">%d gruppo</item>
+        <item quantity="other">%d gruppi</item>
+    </plurals>
+
+</resources>
