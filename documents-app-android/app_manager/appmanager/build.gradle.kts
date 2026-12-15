@@ -150,9 +150,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
 
             signingConfig = signingConfigs.getByName("eurooffice")
-            ndk {
-                abiFilters.addAll(arrayOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
-            }
+            // ABI selection is done by splits.abi (arm64-v8a only)
         }
 
         debug {
